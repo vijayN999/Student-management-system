@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Students</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}"/>
+</head>
+<body>
+  <h1>Students</h1>
+  <a th:href="@{/students/new}">Add Student</a>
+  <table border="1">
+    <thead>
+      <tr><th>ID</th><th>Name</th><th>Email</th><th>Age</th><th>Course</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      <tr th:each="s : ${students}">
+        <td th:text="${s.id}">1</td>
+        <td th:text="${s.name}">Name</td>
+        <td th:text="${s.email}">email</td>
+        <td th:text="${s.age}">20</td>
+        <td th:text="${s.course}">Java</td>
+        <td>
+          <a th:href="@{|/students/edit/${s.id}|}">Edit</a> |
+          <a th:href="@{|/students/delete/${s.id}|}" onclick="return confirm('Delete?')">Delete</a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>
+
+src/main/resources/templates/student-form.html  >>>>>
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Student Form</title>
+</head>
+<body>
+  <h1 th:text="${student.id == null} ? 'Add Student' : 'Edit Student'"></h1>
+
+  <form th:action="${student.id == null} ? @{/students} : @{/students/update/{id}(id=${student.id})}" 
+        th:object="${student}" method="post">
+    <div>
+      <label>Name:</label>
+      <input type="text" th:field="*{name}" />
+      <p th:if="${#fields.hasErrors('name')}" th:errors="*{name}">Name error</p>
+    </div>
+    <div>
+      <label>Email:</label>
+      <input type="email" th:field="*{email}" />
+    </div>
+    <div>
+      <label>Age:</label>
+      <input type="number" th:field="*{age}" />
+    </div>
+    <div>
+      <label>Course:</label>
+      <input type="text" th:field="*{course}" />
+    </div>
+    <div>
+      <button type="submit">Save</button>
+      <a th:href="@{/students}">Cancel</a>
+    </div>
+  </form>
+</body>
+</html>
